@@ -42,3 +42,33 @@ def solve(a):
         vals1[a[i] - i] += 1
         vals2[a[i] + i] += 1
     return result
+
+
+# FOLLOW-UP 1
+#
+# Count pairs with a[i] - a[j] = i - j only (no absolute value).
+#
+# Added by the app (not the interviewer's words)
+# Return the number of pairs j < i with a[i] - a[j] = i - j.
+#
+# Examples from the app's tests
+# follow_up_1([1, 2, 3, 2]) → 3
+# follow_up_1([5, 1, 7, 3]) → 2
+#
+# CLAUDE'S MEASURE
+# Correct: yes | Time: O(n) | Space: O(n)
+# Best answer: yes | Interview: strong
+# It counts each pair once and also works for an empty list, one item, and values below zero.
+# It goes through the list one time and keeps one table of counts, which is as good as the best known
+# way.
+# The code is short, clear, and needs no special checks for edge cases. Small fix: work out a[i] - i
+# once and give it a name, as it is written two times.
+
+def follow_up_1(a):
+    n = len(a)
+    result = 0
+    count = Counter()
+    for i in range(n):
+        result += count[a[i] - i]
+        count[a[i] - i] += 1
+    return result
