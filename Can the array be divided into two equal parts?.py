@@ -34,3 +34,33 @@ def solve(a):
         if current == half:
             return True
     return False
+
+
+# FOLLOW-UP 1
+#
+# What if you can change at most k numbers, each to any value?
+#
+# Added by the app (not the interviewer's words)
+# Return true if the array can then be cut into a non-empty first part and a non-empty rest with equal
+# sums.
+#
+# Examples from the app's tests
+# follow_up_1([1, 2, 3, 3, 2, 1], 0) → true
+# follow_up_1([1, 2, 4], 0) → false
+#
+# CLAUDE'S MEASURE
+# Correct: yes | Time: O(n) | Space: O(1)
+# Best answer: yes | Interview: strong
+# It is right for all lists of whole numbers, also with negative numbers, short lists and k = 0.
+# It goes through the list only when k = 0, and answers at once in all other cases.
+# The code is short and clear, checks small lists first, and uses solve again. A short note on why the
+# last line returns True would make it better.
+
+def follow_up_1(a, k):
+    n = len(a)
+    if n <= 1:
+        return False
+
+    if k == 0:
+        return solve(a)
+    return True
