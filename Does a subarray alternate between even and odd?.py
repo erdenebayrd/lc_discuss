@@ -16,31 +16,28 @@
 # solve([2], [[0, 0]]) → [true]
 #
 # CLAUDE'S MEASURE
-# Correct: yes | Time: O(n + q), where n is the array size and q is the number of queries | Space: O(n
-# + q), with O(q) of it for the answer list
+# Correct: yes | Time: O(n + q), where n is the array size and q is the number of queries | Space:
+# O(n), plus O(q) for the answer list
 # Best answer: yes | Interview: strong
-# It counts the neighbour pairs that differ in even or odd, and checks that every pair in the range
-# differs.
-# It reads the array once, and then each query takes only a few steps, so it can not be faster in big
-# O.
-# The code is clear and handles a subarray with one number. Small fixes: xor_arr holds running counts,
-# so a name like diff_count is better, and the if/else could just append the check itself.
+# It counts the neighbour pairs that differ, and this count is right for every valid query, also with
+# negative numbers.
+# You go through the array once, and then each query takes a fixed small time, so it can't be faster
+# in big O.
+# The code is short, clear, and handles a subarray with one number. One small fix: "diff" holds a
+# running count, so a name like "diff_count" would be clearer.
 
 def solve(a, queries):
     arr = [num & 1 for num in a]
     n = len(a)
-    xor_arr = [0] * n
+    diff = [0] * n
     for i in range(1, n):
-        xor_arr[i] = arr[i] ^ arr[i - 1]
-        xor_arr[i] += xor_arr[i - 1]
+        diff[i] = arr[i] ^ arr[i - 1]
+        diff[i] += diff[i - 1]
 
     result = []
     for left, right in queries:
         if left >= right:
             result.append(True)
         else:
-            if xor_arr[right] - xor_arr[left] == right - left:
-                result.append(True)
-            else:
-                result.append(False)
+            result.append(diff[right] - diff[left] == right - left)
     return result
