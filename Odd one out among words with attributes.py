@@ -17,38 +17,46 @@
 # solve([["a", ["x"]], ["b", ["y"]]]) → "a"
 #
 # CLAUDE'S MEASURE
-# Correct: not sure | Time: O(n + A), where n is the number of words and A is the count of all
-# attributes in all lists | Space: O(U), where U is the number of different attributes
+# Correct: no | Time: O(n + A), where n is the number of words and A is the total number of attributes
+# | Space: O(n + A)
 # Best answer: yes | Interview: ok
-# It is right if no word lists the same attribute twice, but the task does not rule that out, and
-# [['a', ['x', 'x']], ['b', ['y']], ['c', ['y']]] gives 'b' when it should give 'a'.
-# It reads each attribute only a fixed number of times, and any answer must read all the input at
-# least once.
-# The idea is smart, the steps are easy to follow, and ties are handled well. But names like "total"
-# and "count" are vague, repeats in a list are not handled, the import for defaultdict is not shown,
-# and it took 6 submits.
+# It breaks when a word lists the same attribute twice: for [['a', ['x', 'x']], ['b', ['x', 'x']],
+# ['c', ['x']]] all words tie, so the answer is 'a', but the code returns 'c'.
+# It reads each word and each attribute only a few times, and any answer must read them all at least
+# once.
+# The main idea is smart and fast, and ties are handled well. But the step that adds "_0", "_1" to
+# names is not needed and causes the bug, and names like "res", "length" and "total" do not say what
+# they hold.
 
 def solve(items):
     if not items:
         return ""
     freq = defaultdict(int)
     n = len(items)
+    updated = []
     for _, attributes in items:
-        for attribute in attributes:
+        count = Counter(attributes)
+        updated_attributes = []
+        for attribute in count:
+            for i in range(count[attribute]):
+                updated_attributes.append(attribute + "_" + str(i))
+        for attribute in updated_attributes:
             freq[attribute] += 1
+        updated.append(updated_attributes)
 
     total = 0
     for attribute in freq:
         total += int(freq[attribute] >= n - 1)
 
-    res = ""
+    res = -1
     length = -1
-    for word, attributes in items:
+    for i in range(len(items)):
+        attributes = updated[i]
         count = 0
         for attribute in attributes:
             if freq[attribute] == n - 1:
                 count += 1
         if length < total - count:
             length = total - count
-            res = word
-    return res
+            res = i
+    return items[res][0]
