@@ -37,3 +37,39 @@ def solve(a, k):
             result += 1
 
     return result
+
+
+# FOLLOW-UP 1
+#
+# Return the pairs.
+#
+# Added by the app (not the interviewer's words)
+# Return a list of the pairs [a, b] with b - a = k. Each pair comes once. Sort the list by a.
+#
+# Examples from the app's tests
+# follow_up_1([3, 1, 4, 1, 5], 2) → [[1, 3], [3, 5]]
+# follow_up_1([1, 2, 3, 4, 5], 1) → [[1, 2], [2, 3], [3, 4], [4, 5]]
+#
+# CLAUDE'S MEASURE
+# Correct: yes | Time: O(n log n) | Space: O(n)
+# Best answer: yes | Interview: strong
+# It gives each pair once, sorted by a, and it treats k = 0 the right way.
+# It is as fast as the best way: one pass with quick lookups, then one sort of the pairs.
+# The code is short, clear, and takes care of k = 0 on its own. Small fix: "uniqs" is an odd name, and
+# the two sorted returns could be one.
+
+def follow_up_1(numbers, k):
+    result = []
+    if k == 0:
+        count = Counter(numbers)
+        for value in count:
+            if count[value] >= 2:
+                result.append([value, value])
+        return sorted(result)
+
+    uniqs = set(numbers)
+    for value in uniqs:
+        if value - k in uniqs:
+            result.append([value - k, value])
+
+    return sorted(result)
