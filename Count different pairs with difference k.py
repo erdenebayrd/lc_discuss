@@ -14,14 +14,12 @@
 # solve([1, 2, 3, 4, 5], 1) → 4
 #
 # CLAUDE'S MEASURE
-# Correct: yes | Time: O(n) | Space: O(n)
-# Best answer: yes | Interview: ok
-# It works for all valid inputs: each pair is found two times, so cutting the count in half gives the
-# right answer, and k = 0 is handled on its own.
-# You must look at each number at least once, and this code does only a few quick steps per number (on
-# average).
-# The names are clear and the k = 0 case is handled well. But the code counts each pair two times and
-# then halves it, which is extra work, and it sets result = 0 twice.
+# Correct: yes | Time: O(n) on average | Space: O(n)
+# Best answer: yes | Interview: strong
+# It works for all valid inputs, such as k = 0, many copies, and an empty list.
+# You must look at every number at least once, and this code does only a few quick steps for each one.
+# The names are clear, the steps are simple, and k = 0 is handled well. Small fixes: "result = 0" is
+# written twice, and the import line for Counter is not shown.
 
 def solve(a, k):
     result = 0
@@ -37,6 +35,5 @@ def solve(a, k):
     for value in uniq:
         if value - k in uniq:
             result += 1
-        if value + k in uniq:
-            result += 1
-    return result // 2
+
+    return result
