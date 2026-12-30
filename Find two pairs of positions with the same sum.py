@@ -17,18 +17,24 @@
 # solve([1, 2, 4, 8]) → []
 #
 # CLAUDE'S MEASURE
-# Correct: yes | Time: O(n^3) | Space: O(n^2)
-# Best answer: no | Interview: ok
-# It saves every pair and checks that all four places are different, so it does not miss an answer
-# (defaultdict must be imported, but that line is not shown).
-# When one number repeats many times, the inner loop can read a long list of pairs that all share a
-# place, again and again; ask if you need to keep every pair.
-# The idea is good and the code is easy to follow. But the name "dict" hides a built-in Python name,
-# and the code goes over all pairs two times.
+# Correct: yes | Time: O(n^2) | Space: O(n^2)
+# Best answer: yes | Interview: ok
+# It checks every pair against pairs with the same sum, and makes sure all four places are different.
+# It matches the best known big O, as the inner loop stays short once four equal numbers are ruled
+# out, but it saves all pairs before it looks for an answer, which is extra work.
+# The logic is right, and the check for four equal numbers is smart, but a short comment should say
+# why it is there. The name "dict" hides a built-in Python name, the import of defaultdict is not
+# shown, and the same pair loop is written twice.
 
 def solve(A):
     n = len(A)
     dict = defaultdict(set)
+    pos = defaultdict(list)
+    for i in range(n):
+        pos[A[i]].append(i)
+        if len(pos[A[i]]) == 4:
+            return pos[A[i]]
+
     for i in range(n):
         for j in range(i + 1, n):
             dict[A[i] + A[j]].add((i, j))
