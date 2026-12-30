@@ -18,30 +18,21 @@
 #
 # CLAUDE'S MEASURE
 # Correct: yes | Time: O(n^2) | Space: O(n^2)
-# Best answer: yes | Interview: ok
-# It checks every pair against pairs with the same sum, and makes sure all four places are different.
-# It matches the best known big O, as the inner loop stays short once four equal numbers are ruled
-# out, but it saves all pairs before it looks for an answer, which is extra work.
-# The logic is right, and the check for four equal numbers is smart, but a short comment should say
-# why it is there. The name "dict" hides a built-in Python name, the import of defaultdict is not
-# shown, and the same pair loop is written twice.
+# Best answer: yes | Interview: strong
+# It works for all valid inputs, even with repeated numbers or fewer than four numbers.
+# It looks at each pair at most once, and this is the best known speed for this problem.
+# The names are clear, the code is short, and it checks well that all four places are different. The
+# note "initial set" is not clear, so say why one saved pair per sum is enough.
 
 def solve(A):
     n = len(A)
-    dict = defaultdict(set)
-    pos = defaultdict(list)
-    for i in range(n):
-        pos[A[i]].append(i)
-        if len(pos[A[i]]) == 4:
-            return pos[A[i]]
-
-    for i in range(n):
-        for j in range(i + 1, n):
-            dict[A[i] + A[j]].add((i, j))
+    pairs = {}
     for i in range(n):
         for j in range(i + 1, n):
             total = A[i] + A[j]
-            for k, l in dict[total]:
-                if i not in [k, l] and j not in [k, l]:
-                    return [i, j, k, l]
+            if total not in pairs:
+                pairs[total] = (i, j) # initial set
+            prev_i, prev_j = pairs[total]
+            if len({prev_i, prev_j, i, j}) == 4:
+                return [prev_i, prev_j, i, j]
     return []
